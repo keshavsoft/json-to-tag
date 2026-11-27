@@ -1,9 +1,9 @@
-//#region src/v12/meta.js
+// src/v13/meta.js
 var e = {
-	version: "v12",
+	version: "1.13.1",
 	description: "JSON-to-DOM engine powered by decoupled external-action traversal engine"
 }, t = (t) => {
-	if (typeof globalThis > "u" || !t) return;
+	if (typeof globalThis > "u" || typeof t != "function") return;
 	globalThis.ks ??= {};
 	let n = {
 		meta: e,
@@ -53,11 +53,8 @@ var e = {
 	if (!n || !r || typeof r != "object") return n;
 	let i = typeof SVGElement < "u" ? n instanceof SVGElement : n.namespaceURI === "http://www.w3.org/2000/svg";
 	return Object.entries(r).forEach(([e, t]) => {
-		if (e === "class") {
-			i ? n.setAttribute("class", String(t)) : n.className = t;
-			return;
-		}
-		if (e === "xlink:href" || e === "href") {
+		if (e === "class") i ? n.setAttribute("class", String(t)) : n.className = t;
+		else if (e === "xlink:href" || e === "href") {
 			if (t != null) {
 				let e = String(t);
 				if (i) try {
@@ -65,13 +62,7 @@ var e = {
 				} catch {}
 				n.setAttribute("href", e), n.setAttribute("xlink:href", e);
 			}
-			return;
-		}
-		if (typeof t == "boolean") {
-			t ? n.setAttribute(e, "") : n.removeAttribute(e);
-			return;
-		}
-		t != null && n.setAttribute(e, String(t));
+		} else typeof t == "boolean" ? t ? n.setAttribute(e, "") : n.removeAttribute(e) : t != null && n.setAttribute(e, String(t));
 	}), n;
 }, f = ({ inElement: e, inClassList: t }) => {
 	if (!e || !t) return e;
@@ -97,7 +88,6 @@ var e = {
 }, m = (e = {}) => i({
 	inSpec: e?.spec ?? e?.inSpec ?? e,
 	inFunc: p
-}), h = m, g = m;
+});
 t(m);
-//#endregion
-export { g as buildSpec, m as buildSpecElement, m as default, e as meta, h as specToDom, i as traverse };
+export { m as buildSpecElement, m as default };
